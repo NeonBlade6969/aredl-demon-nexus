@@ -1,16 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import {
-  Award,
-  CheckCircle2,
-  Compass,
-  Cookie,
-  Download,
-  Flame,
-  Heart,
-  Trash2,
-  Trophy,
-  User,
-} from 'lucide-react';
+import { Cookie, Download, Trash2, User } from 'lucide-react';
 import { DemonLevel, LevelProgressEntry, UserProfile } from '../types';
 import { CookieConsentState } from '../utils/cookies';
 import { CopyIdButton } from './CopyIdButton';
@@ -146,49 +135,49 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {consent !== 'accepted' && (
-        <div className="flex flex-col gap-3 rounded-2xl border border-amber-500/40 bg-amber-950/30 p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3 text-xs text-amber-200 sm:text-sm">
-            <Cookie className="h-5 w-5 shrink-0 text-amber-400" />
+        <div className="flex flex-col gap-3 rounded-lg border border-amber-500/30 bg-amber-950/20 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2.5 text-xs text-amber-200">
+            <Cookie className="h-4 w-4 shrink-0 text-amber-400" />
             <span>
-              Cookies are currently disabled. Your stats are only kept for this session and will reset on refresh.
+              Cookies are disabled. Your stats are stored for this session only and will reset on refresh.
             </span>
           </div>
           <button
             type="button"
             onClick={onAcceptCookies}
-            className="shrink-0 rounded-xl bg-gradient-to-r from-rose-600 to-purple-600 px-4 py-2 text-xs font-semibold text-white"
+            className="shrink-0 rounded-md bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-500"
           >
             Enable Cookie Storage
           </button>
         </div>
       )}
 
-      <div className="glass-panel rounded-3xl p-6 sm:p-8">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-4">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-600 to-purple-700 text-white shadow-lg shadow-rose-950/50">
-              <User className="h-8 w-8" />
+      <div className="panel-surface rounded-lg p-5 sm:p-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-[#38234d] bg-[#1a1026] text-rose-400">
+              <User className="h-6 w-6" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <input
-                  type="text"
-                  value={editingName}
-                  onChange={(e) => setEditingName(e.target.value)}
-                  onBlur={() => onUpdateUsername(editingName.trim() || 'DemonSlayer')}
-                  className="bg-transparent font-display text-2xl font-bold text-white border-b border-transparent focus:border-rose-500 focus:outline-none"
-                />
-              </div>
-              <p className="mt-1 text-xs text-zinc-400">
-                Hardest: <span className="text-rose-300 font-semibold">{hardestBeaten}</span>
+              <input
+                type="text"
+                value={editingName}
+                onChange={(e) => setEditingName(e.target.value)}
+                onBlur={() => onUpdateUsername(editingName.trim() || 'User')}
+                className="border-b border-transparent bg-transparent font-display text-xl font-bold text-white focus:border-rose-500 focus:outline-none"
+              />
+              <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-zinc-400">
+                <span>
+                  Hardest: <strong className="text-rose-300">{hardestBeaten}</strong>
+                </span>
                 {consent === 'accepted' && (
-                  <span className="ml-2 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] text-emerald-300">
+                  <span className="rounded bg-emerald-950/60 px-1.5 py-0.5 text-[10px] text-emerald-300">
                     Saved in Cookies
                   </span>
                 )}
-              </p>
+              </div>
             </div>
           </div>
 
@@ -196,7 +185,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             <button
               type="button"
               onClick={handleExport}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-purple-500/30 bg-purple-950/40 px-3.5 py-2 text-xs font-medium text-purple-200 hover:border-purple-400 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#322045] bg-[#180f24] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-purple-400/50 hover:text-white"
             >
               <Download className="h-3.5 w-3.5" />
               Export JSON
@@ -204,7 +193,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             <button
               type="button"
               onClick={onClearProfile}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-950/30 px-3.5 py-2 text-xs font-medium text-rose-200 hover:bg-rose-900/40"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#322045] bg-[#180f24] px-3 py-1.5 text-xs font-medium text-rose-300 hover:border-rose-500/50"
             >
               <Trash2 className="h-3.5 w-3.5" />
               Clear Data
@@ -212,78 +201,55 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          <div className="rounded-2xl border border-emerald-500/20 bg-black/35 p-3.5">
-            <div className="flex items-center gap-1.5 text-xs text-zinc-400">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-              Beaten
-            </div>
-            <div className="mt-1 font-mono text-2xl font-bold text-emerald-300">
+        <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="rounded-md border border-[#291a38] bg-[#0e0715] p-3">
+            <div className="text-[11px] text-zinc-500">Beaten</div>
+            <div className="mt-0.5 font-mono text-xl font-bold text-emerald-300">
               {beaten.length}
             </div>
           </div>
-
-          <div className="rounded-2xl border border-amber-500/20 bg-black/35 p-3.5">
-            <div className="flex items-center gap-1.5 text-xs text-zinc-400">
-              <Compass className="h-3.5 w-3.5 text-amber-400" />
-              In Progress
-            </div>
-            <div className="mt-1 font-mono text-2xl font-bold text-amber-300">
+          <div className="rounded-md border border-[#291a38] bg-[#0e0715] p-3">
+            <div className="text-[11px] text-zinc-500">In Progress</div>
+            <div className="mt-0.5 font-mono text-xl font-bold text-amber-300">
               {inProgress.length}
             </div>
           </div>
-
-          <div className="rounded-2xl border border-purple-500/20 bg-black/35 p-3.5">
-            <div className="flex items-center gap-1.5 text-xs text-zinc-400">
-              <Heart className="h-3.5 w-3.5 text-purple-400" />
-              Wishlist
-            </div>
-            <div className="mt-1 font-mono text-2xl font-bold text-purple-300">
+          <div className="rounded-md border border-[#291a38] bg-[#0e0715] p-3">
+            <div className="text-[11px] text-zinc-500">Wishlist</div>
+            <div className="mt-0.5 font-mono text-xl font-bold text-purple-300">
               {wishlist.length}
             </div>
           </div>
-
-          <div className="rounded-2xl border border-rose-500/20 bg-black/35 p-3.5">
-            <div className="flex items-center gap-1.5 text-xs text-zinc-400">
-              <Trophy className="h-3.5 w-3.5 text-rose-400" />
-              AREDL Points
-            </div>
-            <div className="mt-1 font-mono text-2xl font-bold text-rose-300">
+          <div className="rounded-md border border-[#291a38] bg-[#0e0715] p-3">
+            <div className="text-[11px] text-zinc-500">AREDL Points</div>
+            <div className="mt-0.5 font-mono text-xl font-bold text-rose-300">
               {totalPoints.toLocaleString()}
             </div>
           </div>
-
-          <div className="rounded-2xl border border-purple-500/20 bg-black/35 p-3.5">
-            <div className="flex items-center gap-1.5 text-xs text-zinc-400">
-              <Flame className="h-3.5 w-3.5 text-rose-400" />
-              Logged Atts
-            </div>
-            <div className="mt-1 font-mono text-2xl font-bold text-white">
+          <div className="rounded-md border border-[#291a38] bg-[#0e0715] p-3">
+            <div className="text-[11px] text-zinc-500">Logged Atts</div>
+            <div className="mt-0.5 font-mono text-xl font-bold text-white">
               {totalAttempts.toLocaleString()}
             </div>
           </div>
-
-          <div className="rounded-2xl border border-rose-500/20 bg-black/35 p-3.5">
-            <div className="flex items-center gap-1.5 text-xs text-zinc-400">
-              <Award className="h-3.5 w-3.5 text-purple-400" />
-              Avg Enjoyment
-            </div>
-            <div className="mt-1 font-mono text-2xl font-bold text-purple-200">
+          <div className="rounded-md border border-[#291a38] bg-[#0e0715] p-3">
+            <div className="text-[11px] text-zinc-500">Avg Enjoyment</div>
+            <div className="mt-0.5 font-mono text-xl font-bold text-purple-200">
               {avgEnjoyment ? `${avgEnjoyment}/10` : '—'}
             </div>
           </div>
         </div>
 
         {topTags.length > 0 && (
-          <div className="mt-5 border-t border-zinc-800/80 pt-4">
-            <div className="mb-2 text-xs font-medium text-zinc-400">
-              Your Most-Played Gameplay Styles
+          <div className="mt-4 border-t border-[#291a38] pt-3.5">
+            <div className="mb-2 text-[11px] font-medium text-zinc-400">
+              Top Gameplay Tags
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {topTags.map(([tag, count]) => (
                 <span
                   key={tag}
-                  className="rounded-xl border border-purple-500/30 bg-purple-950/40 px-3 py-1 text-xs text-purple-200"
+                  className="rounded border border-[#322045] bg-[#1a1026] px-2.5 py-0.5 text-xs text-zinc-200"
                 >
                   {tag} <span className="ml-1 font-mono text-rose-300">×{count}</span>
                 </span>
@@ -293,8 +259,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         )}
       </div>
 
-      <div className="space-y-4">
-        <div className="flex flex-wrap gap-2">
+      <div className="space-y-3">
+        <div className="flex flex-wrap gap-1.5">
           {[
             { id: 'beaten', label: `Beaten (${beaten.length})` },
             { id: 'in_progress', label: `In Progress (${inProgress.length})` },
@@ -305,10 +271,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               key={t.id}
               type="button"
               onClick={() => setFilterTab(t.id as typeof filterTab)}
-              className={`rounded-xl border px-4 py-2 text-xs font-semibold transition ${
+              className={`rounded-md border px-3 py-1.5 text-xs font-medium transition ${
                 filterTab === t.id
-                  ? 'border-rose-400 bg-gradient-to-r from-rose-600/40 to-purple-600/40 text-white'
-                  : 'border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:text-white'
+                  ? 'border-rose-500/70 bg-rose-600/20 text-white'
+                  : 'border-[#2f1d42] bg-[#130b1c] text-zinc-400 hover:text-white'
               }`}
             >
               {t.label}
@@ -317,8 +283,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </div>
 
         {displayedEntries.length === 0 ? (
-          <div className="glass-panel rounded-2xl p-8 text-center text-sm text-zinc-400">
-            No levels tagged in this category yet. Click any demon from the Recommender or Demonlist to tag your progress!
+          <div className="panel-surface rounded-lg p-8 text-center text-xs text-zinc-400">
+            No levels tagged in this category yet. Click any demon from the Recommender or Demonlist to tag your progress.
           </div>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2">
@@ -326,14 +292,14 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               <div
                 key={entry.levelKey}
                 onClick={() => handleOpenEntry(entry)}
-                className="glass-panel-purple group flex cursor-pointer items-center justify-between gap-3 rounded-2xl p-4 transition hover:border-rose-400/50"
+                className="panel-surface group flex cursor-pointer items-center justify-between gap-3 rounded-lg p-3.5 transition hover:border-[#4b2e66]"
               >
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs font-bold text-rose-300">
                       {entry.position !== null ? `#${entry.position}` : entry.difficultyLabel}
                     </span>
-                    <h4 className="font-display text-base font-bold text-white group-hover:text-rose-200">
+                    <h4 className="font-display text-sm font-bold text-white group-hover:text-rose-300">
                       {entry.name}
                     </h4>
                   </div>

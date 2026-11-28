@@ -1,15 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import {
+  Bookmark,
   CheckCircle2,
-  Compass,
-  Flame,
-  Heart,
+  ChevronRight,
+  Clock,
   Search,
-  Sliders,
-  Sparkles,
-  Target,
-  Trophy,
-  Zap,
 } from 'lucide-react';
 import {
   DemonLevel,
@@ -143,47 +138,39 @@ export const RecommenderView: React.FC<RecommenderViewProps> = ({
   const runners = results && results.length > 1 ? results.slice(1) : [];
 
   return (
-    <div className="space-y-8">
-      <div className="glass-panel rounded-3xl p-6 sm:p-8">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1 text-xs font-semibold text-rose-300">
-              <Sparkles className="h-3.5 w-3.5" />
-              Powered by AREDL Public API v2
-            </div>
-            <h1 className="mt-3 font-display text-2xl font-bold text-white sm:text-3xl">
-              Find Your Next Demon
-            </h1>
-            <p className="mt-1 text-sm text-zinc-300">
-              Enter your hardest demon, attempt count, and preferred gameplay mechanics to get tailored recommendations.
-            </p>
-          </div>
-        </div>
+    <div className="space-y-6">
+      <div className="panel-surface rounded-lg p-5 sm:p-6">
+        <h1 className="font-display text-xl font-bold text-white sm:text-2xl">
+          AREDL Demon Recommender
+        </h1>
+        <p className="mt-1 text-xs leading-relaxed text-zinc-400 sm:text-sm">
+          Input your hardest demon, attempt count, and preferred gameplay mechanics to find your next level using live AREDL v2 data and non-extreme tiers.
+        </p>
 
-        <form onSubmit={handleFindRecommendations} className="mt-6 space-y-6">
-          <div className="grid gap-5 lg:grid-cols-2">
-            <div className="rounded-2xl border border-rose-500/20 bg-black/30 p-4 sm:p-5">
+        <form onSubmit={handleFindRecommendations} className="mt-5 space-y-5">
+          <div className="grid gap-4 lg:grid-cols-2">
+            <div className="panel-elevated rounded-lg p-4">
               <div className="mb-3 flex items-center justify-between">
-                <label className="flex items-center gap-2 text-sm font-semibold text-white">
-                  <Trophy className="h-4 w-4 text-rose-400" />
-                  Your Current Hardest Demon
-                </label>
-                <div className="flex rounded-lg border border-zinc-800 bg-zinc-950 p-0.5 text-xs">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-200">
+                  <span className="inline-block h-2.5 w-2.5 rounded-sm bg-rose-500" />
+                  Current Hardest Demon
+                </div>
+                <div className="flex rounded border border-[#2f1d42] bg-[#0e0715] p-0.5 text-[11px]">
                   <button
                     type="button"
                     onClick={() => setInput((p) => ({ ...p, hardestType: 'aredl' }))}
-                    className={`rounded-md px-2.5 py-1 font-medium transition ${
+                    className={`rounded px-2 py-0.5 font-medium transition ${
                       input.hardestType === 'aredl'
                         ? 'bg-rose-600 text-white'
                         : 'text-zinc-400 hover:text-white'
                     }`}
                   >
-                    Extreme (AREDL)
+                    Extreme
                   </button>
                   <button
                     type="button"
                     onClick={() => setInput((p) => ({ ...p, hardestType: 'non-extreme' }))}
-                    className={`rounded-md px-2.5 py-1 font-medium transition ${
+                    className={`rounded px-2 py-0.5 font-medium transition ${
                       input.hardestType === 'non-extreme'
                         ? 'bg-purple-600 text-white'
                         : 'text-zinc-400 hover:text-white'
@@ -197,7 +184,7 @@ export const RecommenderView: React.FC<RecommenderViewProps> = ({
               {input.hardestType === 'aredl' ? (
                 <div className="relative">
                   <div className="relative">
-                    <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-zinc-500" />
+                    <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-zinc-500" />
                     <input
                       type="text"
                       value={
@@ -216,14 +203,14 @@ export const RecommenderView: React.FC<RecommenderViewProps> = ({
                       placeholder={
                         loading
                           ? 'Loading AREDL levels...'
-                          : 'Search hardest extreme (e.g. Bloodbath, Cataclysm, #500)...'
+                          : 'Search hardest (e.g. Bloodbath, Cataclysm, #500)...'
                       }
-                      className="w-full rounded-xl border border-zinc-800 bg-zinc-950/90 py-2 pl-9 pr-3 text-sm text-white placeholder-zinc-500 focus:border-rose-500 focus:outline-none"
+                      className="w-full rounded-md border border-[#322045] bg-[#0d0714] py-2 pl-8 pr-3 text-xs text-white placeholder-zinc-500 focus:border-rose-500 focus:outline-none"
                     />
                   </div>
 
                   {showDropdown && (
-                    <div className="absolute z-30 mt-1.5 max-h-60 w-full overflow-y-auto rounded-xl border border-purple-500/30 bg-[#12091c] p-1 shadow-2xl">
+                    <div className="absolute z-30 mt-1 max-h-56 w-full overflow-y-auto rounded-md border border-[#38234d] bg-[#130b1c] p-1 shadow-xl">
                       {filteredHardestOptions.length === 0 ? (
                         <div className="px-3 py-2 text-xs text-zinc-500">
                           No matching extreme demons found.
@@ -238,15 +225,15 @@ export const RecommenderView: React.FC<RecommenderViewProps> = ({
                               setHardestQuery(lvl.name);
                               setShowDropdown(false);
                             }}
-                            className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs transition hover:bg-rose-500/20"
+                            className="flex w-full items-center justify-between rounded px-2.5 py-1.5 text-left text-xs transition hover:bg-rose-600/20"
                           >
-                            <span className="font-medium text-white">
+                            <span className="font-medium text-zinc-100">
                               <span className="mr-2 font-mono text-rose-400">
                                 #{lvl.position}
                               </span>
                               {lvl.name}
                             </span>
-                            <span className="text-[11px] text-zinc-400">
+                            <span className="text-[11px] text-zinc-500">
                               {lvl.category === 'extreme-platformer' ? 'Plat' : 'Classic'}
                             </span>
                           </button>
@@ -256,7 +243,7 @@ export const RecommenderView: React.FC<RecommenderViewProps> = ({
                   )}
                 </div>
               ) : (
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5">
                   {NON_EXTREME_TIERS.map((tier) => (
                     <button
                       key={tier}
@@ -264,10 +251,10 @@ export const RecommenderView: React.FC<RecommenderViewProps> = ({
                       onClick={() =>
                         setInput((p) => ({ ...p, hardestNonExtremeTier: tier }))
                       }
-                      className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
+                      className={`rounded-md border px-2.5 py-1 text-xs font-medium transition ${
                         input.hardestNonExtremeTier === tier
                           ? 'border-purple-400 bg-purple-600/30 text-white'
-                          : 'border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+                          : 'border-[#2f1d42] bg-[#0e0715] text-zinc-400 hover:text-zinc-200'
                       }`}
                     >
                       {tier}
@@ -277,15 +264,13 @@ export const RecommenderView: React.FC<RecommenderViewProps> = ({
               )}
 
               <div className="mt-4">
-                <div className="mb-2 flex items-center justify-between text-xs">
-                  <label className="font-medium text-zinc-300">
-                    How many attempts did it take you to beat?
-                  </label>
-                  <span className="font-mono font-bold text-rose-300">
-                    {input.hardestAttempts.toLocaleString()} atts
+                <div className="mb-1.5 flex items-center justify-between text-xs">
+                  <label className="text-zinc-300">Attempts taken to beat</label>
+                  <span className="font-mono font-semibold text-rose-300">
+                    {input.hardestAttempts.toLocaleString()}
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <input
                     type="number"
                     min={1}
@@ -297,17 +282,17 @@ export const RecommenderView: React.FC<RecommenderViewProps> = ({
                         hardestAttempts: Math.max(1, Number(e.target.value) || 1),
                       }))
                     }
-                    className="w-28 rounded-xl border border-zinc-800 bg-zinc-950/90 px-3 py-1.5 font-mono text-xs text-white focus:border-rose-500 focus:outline-none"
+                    className="w-24 rounded-md border border-[#322045] bg-[#0d0714] px-2.5 py-1 font-mono text-xs text-white focus:border-rose-500 focus:outline-none"
                   />
                   {[1000, 3000, 7500, 15000, 30000].map((preset) => (
                     <button
                       key={preset}
                       type="button"
                       onClick={() => setInput((p) => ({ ...p, hardestAttempts: preset }))}
-                      className={`rounded-lg border px-2.5 py-1 font-mono text-[11px] transition ${
+                      className={`rounded border px-2 py-1 font-mono text-[11px] transition ${
                         input.hardestAttempts === preset
-                          ? 'border-rose-400 bg-rose-500/20 text-rose-200'
-                          : 'border-zinc-800 bg-zinc-950/60 text-zinc-400 hover:text-white'
+                          ? 'border-rose-500/60 bg-rose-600/20 text-rose-200'
+                          : 'border-[#2f1d42] bg-[#0e0715] text-zinc-400 hover:text-white'
                       }`}
                     >
                       {preset.toLocaleString()}
@@ -317,18 +302,18 @@ export const RecommenderView: React.FC<RecommenderViewProps> = ({
               </div>
             </div>
 
-            <div className="rounded-2xl border border-purple-500/20 bg-black/30 p-4 sm:p-5">
-              <label className="mb-3 flex items-center gap-2 text-sm font-semibold text-white">
-                <Target className="h-4 w-4 text-purple-400" />
-                Target Demon Type &amp; Pacing
-              </label>
+            <div className="panel-elevated rounded-lg p-4">
+              <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-200">
+                <span className="inline-block h-2.5 w-2.5 rounded-sm bg-purple-500" />
+                Target Category &amp; Pacing
+              </div>
 
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
                 {[
-                  { id: 'extreme-classic', label: 'Extreme (Classic)' },
-                  { id: 'extreme-platformer', label: 'Extreme (Plat)' },
+                  { id: 'extreme-classic', label: 'Extreme' },
+                  { id: 'extreme-platformer', label: 'Platformer' },
                   { id: 'non-extreme', label: 'Easy–Insane' },
-                  { id: 'any', label: 'All Demons' },
+                  { id: 'any', label: 'All' },
                 ].map((m) => (
                   <button
                     key={m.id}
@@ -339,10 +324,10 @@ export const RecommenderView: React.FC<RecommenderViewProps> = ({
                         mode: m.id as RecommenderInput['mode'],
                       }))
                     }
-                    className={`rounded-xl border px-2.5 py-2 text-xs font-medium transition ${
+                    className={`rounded-md border px-2.5 py-1.5 text-xs font-medium transition ${
                       input.mode === m.id
-                        ? 'border-rose-400 bg-gradient-to-r from-rose-600/30 to-purple-600/30 text-white'
-                        : 'border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:text-white'
+                        ? 'border-rose-500/70 bg-rose-600/20 text-white'
+                        : 'border-[#2f1d42] bg-[#0e0715] text-zinc-400 hover:text-white'
                     }`}
                   >
                     {m.label}
@@ -351,7 +336,7 @@ export const RecommenderView: React.FC<RecommenderViewProps> = ({
               </div>
 
               {input.mode === 'non-extreme' && (
-                <div className="mt-3 flex flex-wrap gap-1.5">
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
                   {(['Any', 'Easy Demon', 'Medium Demon', 'Hard Demon', 'Insane Demon'] as const).map(
                     (tier) => (
                       <button
@@ -360,10 +345,10 @@ export const RecommenderView: React.FC<RecommenderViewProps> = ({
                         onClick={() =>
                           setInput((p) => ({ ...p, targetNonExtremeTier: tier }))
                         }
-                        className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
+                        className={`rounded border px-2 py-0.5 text-[11px] font-medium transition ${
                           input.targetNonExtremeTier === tier
                             ? 'border-purple-400 bg-purple-600/30 text-white'
-                            : 'border-zinc-800 bg-zinc-950/60 text-zinc-400 hover:text-white'
+                            : 'border-[#2f1d42] bg-[#0e0715] text-zinc-400 hover:text-white'
                         }`}
                       >
                         {tier}
@@ -373,97 +358,47 @@ export const RecommenderView: React.FC<RecommenderViewProps> = ({
                 </div>
               )}
 
-              <div className="mt-4 grid grid-cols-2 gap-2">
+              <div className="mt-3 grid grid-cols-2 gap-2">
                 {PACING_OPTIONS.map((opt) => (
                   <button
                     key={opt.value}
                     type="button"
                     onClick={() => setInput((p) => ({ ...p, goalPacing: opt.value }))}
-                    className={`rounded-xl border p-2.5 text-left transition ${
+                    className={`rounded-md border p-2 text-left transition ${
                       input.goalPacing === opt.value
-                        ? 'border-purple-400 bg-purple-600/25 text-white'
-                        : 'border-zinc-800 bg-zinc-950/60 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+                        ? 'border-purple-500/70 bg-purple-600/20 text-white'
+                        : 'border-[#2f1d42] bg-[#0e0715] text-zinc-400 hover:text-zinc-200'
                     }`}
                   >
                     <div className="text-xs font-semibold">{opt.label}</div>
-                    <div className="text-[11px] text-zinc-400">{opt.desc}</div>
+                    <div className="text-[11px] text-zinc-500">{opt.desc}</div>
                   </button>
                 ))}
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-purple-500/20 bg-black/30 p-4 sm:p-5 space-y-4">
-            <div className="flex items-center gap-2 text-sm font-semibold text-white">
-              <Sliders className="h-4 w-4 text-rose-400" />
-              What Gameplay &amp; Mechanics Do You Want?
+          <div className="panel-elevated rounded-lg p-4 space-y-4">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-200">
+              <span className="inline-block h-2.5 w-2.5 rounded-sm bg-rose-500" />
+              Gameplay &amp; Mechanic Filters
             </div>
 
-            <div>
-              <div className="mb-2 text-xs font-medium text-zinc-400">
-                Gamemodes &amp; Duals
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {GAMEMODE_TAGS.map((tag) => {
-                  const active = input.desiredTags.includes(tag);
-                  return (
-                    <button
-                      key={tag}
-                      type="button"
-                      onClick={() => toggleDesiredTag(tag)}
-                      className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
-                        active
-                          ? 'border-rose-400 bg-rose-600/30 text-rose-100 shadow-sm shadow-rose-900/40'
-                          : 'border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'
-                      }`}
-                    >
-                      {tag}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div>
-              <div className="mb-2 text-xs font-medium text-zinc-400">
-                Skill &amp; Additional Traits (Nerve Control, High CPS, Flow, Timings...)
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {GAMEPLAY_TAGS.map((tag) => {
-                  const active = input.desiredTags.includes(tag);
-                  return (
-                    <button
-                      key={tag}
-                      type="button"
-                      onClick={() => toggleDesiredTag(tag)}
-                      className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
-                        active
-                          ? 'border-purple-400 bg-purple-600/35 text-purple-100 shadow-sm shadow-purple-900/40'
-                          : 'border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'
-                      }`}
-                    >
-                      {tag}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 lg:grid-cols-2">
               <div>
-                <div className="mb-2 text-xs font-medium text-zinc-400">Level Length</div>
+                <div className="mb-1.5 text-xs text-zinc-400">Gamemodes &amp; Duals</div>
                 <div className="flex flex-wrap gap-1.5">
-                  {LENGTH_TAGS.map((tag) => {
+                  {GAMEMODE_TAGS.map((tag) => {
                     const active = input.desiredTags.includes(tag);
                     return (
                       <button
                         key={tag}
                         type="button"
                         onClick={() => toggleDesiredTag(tag)}
-                        className={`rounded-xl border px-3 py-1 text-xs font-medium transition ${
+                        className={`rounded border px-2.5 py-1 text-xs font-medium transition ${
                           active
-                            ? 'border-rose-400 bg-rose-600/30 text-white'
-                            : 'border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:text-white'
+                            ? 'border-rose-500/70 bg-rose-600/25 text-rose-100'
+                            : 'border-[#2f1d42] bg-[#0e0715] text-zinc-400 hover:text-zinc-200'
                         }`}
                       >
                         {tag}
@@ -474,9 +409,57 @@ export const RecommenderView: React.FC<RecommenderViewProps> = ({
               </div>
 
               <div>
-                <div className="mb-2 text-xs font-medium text-zinc-400">
-                  Avoid / Exclude Tags
+                <div className="mb-1.5 text-xs text-zinc-400">
+                  Traits (Nerve Control, High CPS, Flow, Timings...)
                 </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {GAMEPLAY_TAGS.map((tag) => {
+                    const active = input.desiredTags.includes(tag);
+                    return (
+                      <button
+                        key={tag}
+                        type="button"
+                        onClick={() => toggleDesiredTag(tag)}
+                        className={`rounded border px-2.5 py-1 text-xs font-medium transition ${
+                          active
+                            ? 'border-purple-500/70 bg-purple-600/25 text-purple-100'
+                            : 'border-[#2f1d42] bg-[#0e0715] text-zinc-400 hover:text-zinc-200'
+                        }`}
+                      >
+                        {tag}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <div className="mb-1.5 text-xs text-zinc-400">Length</div>
+                <div className="flex flex-wrap gap-1.5">
+                  {LENGTH_TAGS.map((tag) => {
+                    const active = input.desiredTags.includes(tag);
+                    return (
+                      <button
+                        key={tag}
+                        type="button"
+                        onClick={() => toggleDesiredTag(tag)}
+                        className={`rounded border px-2.5 py-1 text-xs font-medium transition ${
+                          active
+                            ? 'border-rose-500/70 bg-rose-600/25 text-white'
+                            : 'border-[#2f1d42] bg-[#0e0715] text-zinc-400 hover:text-white'
+                        }`}
+                      >
+                        {tag}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <div className="mb-1.5 text-xs text-zinc-400">Avoid Tags</div>
                 <div className="flex flex-wrap gap-1.5">
                   {AVOID_CANDIDATES.map((tag) => {
                     const active = input.avoidTags.includes(tag);
@@ -485,13 +468,13 @@ export const RecommenderView: React.FC<RecommenderViewProps> = ({
                         key={tag}
                         type="button"
                         onClick={() => toggleAvoidTag(tag)}
-                        className={`rounded-xl border px-2.5 py-1 text-xs font-medium transition ${
+                        className={`rounded border px-2.5 py-1 text-xs font-medium transition ${
                           active
-                            ? 'border-red-500 bg-red-950/70 text-red-200'
-                            : 'border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:text-white'
+                            ? 'border-red-500/70 bg-red-950/60 text-red-200'
+                            : 'border-[#2f1d42] bg-[#0e0715] text-zinc-400 hover:text-white'
                         }`}
                       >
-                        {active ? `✕ ${tag}` : tag}
+                        {active ? `Exclude: ${tag}` : tag}
                       </button>
                     );
                   })}
@@ -499,7 +482,7 @@ export const RecommenderView: React.FC<RecommenderViewProps> = ({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-zinc-800/80 pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#291a38] pt-3">
               <div className="flex flex-wrap items-center gap-4 text-xs text-zinc-300">
                 <label className="inline-flex cursor-pointer items-center gap-2">
                   <input
@@ -521,14 +504,14 @@ export const RecommenderView: React.FC<RecommenderViewProps> = ({
                     }
                     className="rounded accent-purple-500"
                   />
-                  Main List only (no Legacy)
+                  Main List only
                 </label>
               </div>
 
               <div className="flex items-center gap-3 text-xs">
                 <span className="text-zinc-400">
                   Min EDEL Enjoyment:{' '}
-                  <strong className="font-mono text-purple-300">
+                  <strong className="font-mono text-zinc-200">
                     {input.minEnjoyment}%
                   </strong>
                 </span>
@@ -541,7 +524,7 @@ export const RecommenderView: React.FC<RecommenderViewProps> = ({
                   onChange={(e) =>
                     setInput((p) => ({ ...p, minEnjoyment: Number(e.target.value) }))
                   }
-                  className="w-28 accent-purple-500"
+                  className="w-28 accent-rose-500"
                 />
               </div>
             </div>
@@ -550,163 +533,168 @@ export const RecommenderView: React.FC<RecommenderViewProps> = ({
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-rose-600 via-fuchsia-600 to-purple-600 px-6 py-3.5 font-display text-base font-bold text-white shadow-xl shadow-rose-950/50 transition hover:from-rose-500 hover:via-fuchsia-500 hover:to-purple-500 disabled:opacity-50"
+            className="w-full rounded-md bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-500 disabled:opacity-50 sm:w-auto"
           >
-            <Zap className="h-5 w-5" />
-            {loading ? 'Loading AREDL Database...' : 'Generate Demon Recommendations'}
+            {loading ? 'Loading AREDL Database...' : 'Find Recommended Demons'}
           </button>
         </form>
       </div>
 
       {results && (
-        <div className="space-y-6">
+        <div className="space-y-5">
           {topOne ? (
             <>
-              <div
-                onClick={() => onSelectLevel(topOne.level)}
-                className="group cursor-pointer rounded-3xl border border-rose-500/40 bg-gradient-to-br from-[#230b1d] via-[#150922] to-[#1a0b2e] p-6 sm:p-8 shadow-2xl shadow-rose-950/40 transition hover:border-rose-400/70"
-              >
-                <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-                  <div className="space-y-3">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-rose-500 to-purple-500 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg">
-                        <Flame className="h-3.5 w-3.5" />
-                        TOP 1 Recommended For You
-                      </span>
-                      <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 font-mono text-xs font-bold text-emerald-300">
-                        {topOne.score}% Match
-                      </span>
-                      {topOne.level.position !== null ? (
-                        <span className="rounded-full border border-rose-400/30 bg-rose-500/10 px-3 py-1 font-mono text-xs font-semibold text-rose-200">
-                          #{topOne.level.position} AREDL
+              <div>
+                <div className="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-200">
+                  <span className="inline-block h-2.5 w-2.5 rounded-sm bg-rose-500" />
+                  TOP 1 Recommended For You
+                </div>
+
+                <div
+                  onClick={() => onSelectLevel(topOne.level)}
+                  className="panel-surface group cursor-pointer rounded-lg border-l-4 border-l-rose-500 p-5 transition hover:border-[#4b2e66]"
+                >
+                  <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                    <div className="space-y-2.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded bg-rose-600/20 px-2 py-0.5 font-mono text-xs font-semibold text-rose-300">
+                          {topOne.score}% Match
                         </span>
-                      ) : (
-                        <span className="rounded-full border border-purple-400/30 bg-purple-500/15 px-3 py-1 text-xs font-semibold text-purple-200">
-                          {topOne.level.difficultyLabel}
+                        <span className="rounded bg-[#221530] px-2 py-0.5 font-mono text-xs text-zinc-200">
+                          {topOne.level.position !== null
+                            ? `#${topOne.level.position} AREDL`
+                            : topOne.level.difficultyLabel}
                         </span>
-                      )}
+                        {topOne.level.edel_enjoyment !== null && (
+                          <span className="rounded bg-[#221530] px-2 py-0.5 font-mono text-xs text-purple-300">
+                            EDEL {topOne.level.edel_enjoyment}/100
+                          </span>
+                        )}
+                      </div>
+
+                      <h2 className="font-display text-2xl font-bold text-white group-hover:text-rose-300">
+                        {topOne.level.name}
+                      </h2>
+
+                      <p className="max-w-2xl text-xs leading-relaxed text-zinc-400 sm:text-sm">
+                        {topOne.level.description ||
+                          'Click to inspect full level details, creator credits, and verification video.'}
+                      </p>
+
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {topOne.matchReasons.map((reason, idx) => (
+                          <span
+                            key={idx}
+                            className="rounded border border-[#322045] bg-[#0e0715] px-2 py-0.5 text-[11px] text-zinc-300"
+                          >
+                            {reason}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="flex flex-wrap gap-1.5">
+                        {topOne.level.tags.slice(0, 8).map((tag) => (
+                          <span
+                            key={tag}
+                            className={`rounded px-2 py-0.5 text-[11px] font-medium ${
+                              topOne.matchedTags.includes(tag)
+                                ? 'bg-rose-600/25 text-rose-200'
+                                : 'bg-[#1e132b] text-zinc-400'
+                            }`}
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
                     </div>
 
-                    <h2 className="font-display text-3xl font-extrabold text-white group-hover:text-rose-200 transition sm:text-4xl">
-                      {topOne.level.name}
-                    </h2>
-
-                    <p className="max-w-2xl text-sm leading-relaxed text-zinc-300">
-                      {topOne.level.description ||
-                        'Click to inspect full level details, creator credits, and verification video.'}
-                    </p>
-
-                    <div className="flex flex-wrap gap-2 pt-1">
-                      {topOne.matchReasons.map((reason, idx) => (
-                        <span
-                          key={idx}
-                          className="rounded-lg border border-purple-500/25 bg-black/35 px-2.5 py-1 text-xs text-purple-200"
+                    <div className="flex shrink-0 flex-col items-start gap-2 lg:items-end">
+                      <CopyIdButton levelId={topOne.level.level_id} />
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onQuickTag(topOne.level, 'in_progress');
+                          }}
+                          className="inline-flex items-center gap-1 rounded border border-[#322045] bg-[#1a1026] px-2.5 py-1 text-xs text-amber-200 hover:border-amber-500/50"
                         >
-                          ✦ {reason}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {topOne.level.tags.slice(0, 8).map((tag) => (
-                        <span
-                          key={tag}
-                          className={`rounded-lg px-2.5 py-1 text-[11px] font-medium ${
-                            topOne.matchedTags.includes(tag)
-                              ? 'border border-rose-400/50 bg-rose-500/20 text-rose-100'
-                              : 'border border-zinc-800 bg-zinc-900/70 text-zinc-400'
-                          }`}
+                          <Clock className="h-3 w-3" />
+                          In Progress
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onQuickTag(topOne.level, 'beaten');
+                          }}
+                          className="inline-flex items-center gap-1 rounded border border-[#322045] bg-[#1a1026] px-2.5 py-1 text-xs text-emerald-300 hover:border-emerald-500/50"
                         >
-                          {tag}
-                        </span>
-                      ))}
+                          <CheckCircle2 className="h-3 w-3" />
+                          Beaten
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onQuickTag(topOne.level, 'wishlist');
+                          }}
+                          className="inline-flex items-center gap-1 rounded border border-[#322045] bg-[#1a1026] px-2.5 py-1 text-xs text-purple-300 hover:border-purple-500/50"
+                        >
+                          <Bookmark className="h-3 w-3" />
+                          Wishlist
+                        </button>
+                      </div>
+                      <span className="inline-flex items-center gap-1 text-xs text-zinc-400 group-hover:text-rose-300">
+                        View Level Details
+                        <ChevronRight className="h-3.5 w-3.5" />
+                      </span>
                     </div>
-                  </div>
-
-                  <div className="flex shrink-0 flex-col items-start gap-2.5 lg:items-end">
-                    <CopyIdButton levelId={topOne.level.level_id} />
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onQuickTag(topOne.level, 'in_progress');
-                        }}
-                        className="inline-flex items-center gap-1 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1.5 text-xs font-medium text-amber-200 hover:bg-amber-500/25"
-                      >
-                        <Compass className="h-3.5 w-3.5" />
-                        In Progress
-                      </button>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onQuickTag(topOne.level, 'beaten');
-                        }}
-                        className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-medium text-emerald-200 hover:bg-emerald-500/25"
-                      >
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        Beaten
-                      </button>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onQuickTag(topOne.level, 'wishlist');
-                        }}
-                        className="inline-flex items-center gap-1 rounded-lg border border-purple-500/30 bg-purple-500/10 px-2.5 py-1.5 text-xs font-medium text-purple-200 hover:bg-purple-500/25"
-                      >
-                        <Heart className="h-3.5 w-3.5" />
-                        Wishlist
-                      </button>
-                    </div>
-                    <span className="mt-1 text-xs font-medium text-rose-300 group-hover:underline">
-                      Click card to view full level details →
-                    </span>
                   </div>
                 </div>
               </div>
 
               {runners.length > 0 && (
                 <div>
-                  <h3 className="mb-3 font-display text-lg font-bold text-white">
-                    More Strong Matches
-                  </h3>
-                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-200">
+                    <span className="inline-block h-2.5 w-2.5 rounded-sm bg-purple-500" />
+                    Other Recommended Levels
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     {runners.map((res, idx) => (
                       <div
                         key={`${res.level.category}:${res.level.id}`}
                         onClick={() => onSelectLevel(res.level)}
-                        className="glass-panel-purple group flex cursor-pointer flex-col justify-between rounded-2xl p-5 transition hover:border-rose-400/50"
+                        className="panel-surface group flex cursor-pointer flex-col justify-between rounded-lg p-4 transition hover:border-[#4b2e66]"
                       >
                         <div>
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-mono text-xs font-bold text-purple-300">
-                              #{idx + 2} Pick • {res.score}% Match
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="font-mono font-semibold text-purple-300">
+                              #{idx + 2} • {res.score}% Match
                             </span>
-                            <span className="font-mono text-xs text-rose-300">
+                            <span className="font-mono text-rose-300">
                               {res.level.position !== null
                                 ? `#${res.level.position}`
                                 : res.level.difficultyLabel}
                             </span>
                           </div>
-                          <h4 className="mt-2 font-display text-lg font-bold text-white group-hover:text-rose-200">
+                          <h4 className="mt-1.5 font-display text-base font-bold text-white group-hover:text-rose-300">
                             {res.level.name}
                           </h4>
-                          <p className="mt-1 line-clamp-2 text-xs text-zinc-400">
+                          <p className="mt-1 text-xs text-zinc-400">
                             {res.pacingNote}
                             {res.level.edel_enjoyment !== null
                               ? ` • EDEL ${res.level.edel_enjoyment}/100`
                               : ''}
                           </p>
-                          <div className="mt-3 flex flex-wrap gap-1.5">
+                          <div className="mt-2.5 flex flex-wrap gap-1">
                             {res.level.tags.slice(0, 5).map((tag) => (
                               <span
                                 key={tag}
-                                className={`rounded-md px-2 py-0.5 text-[11px] ${
+                                className={`rounded px-1.5 py-0.5 text-[11px] ${
                                   res.matchedTags.includes(tag)
-                                    ? 'bg-rose-500/20 text-rose-200 border border-rose-500/30'
-                                    : 'bg-zinc-900/80 text-zinc-400'
+                                    ? 'bg-rose-600/20 text-rose-200'
+                                    : 'bg-[#1c1228] text-zinc-400'
                                 }`}
                               >
                                 {tag}
@@ -715,10 +703,11 @@ export const RecommenderView: React.FC<RecommenderViewProps> = ({
                           </div>
                         </div>
 
-                        <div className="mt-4 flex items-center justify-between border-t border-zinc-800/70 pt-3">
+                        <div className="mt-3 flex items-center justify-between border-t border-[#291a38] pt-2.5">
                           <CopyIdButton levelId={res.level.level_id} compact />
-                          <span className="text-xs font-medium text-purple-300 group-hover:text-rose-300">
-                            Inspect →
+                          <span className="inline-flex items-center gap-0.5 text-xs text-zinc-400 group-hover:text-white">
+                            Details
+                            <ChevronRight className="h-3.5 w-3.5" />
                           </span>
                         </div>
                       </div>
@@ -728,7 +717,7 @@ export const RecommenderView: React.FC<RecommenderViewProps> = ({
               )}
             </>
           ) : (
-            <div className="glass-panel rounded-2xl p-8 text-center text-sm text-zinc-300">
+            <div className="panel-surface rounded-lg p-6 text-center text-xs text-zinc-400">
               No levels matched your exact filters. Try relaxing your Avoid Tags or minimum enjoyment.
             </div>
           )}
