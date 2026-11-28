@@ -8,7 +8,7 @@ const MAX_CHUNKS = 12;
 export type CookieConsentState = 'pending' | 'accepted' | 'declined';
 
 export const DEFAULT_PROFILE: UserProfile = {
-  username: 'DemonSlayer',
+  username: 'User',
   hardestName: '',
   hardestAttempts: null,
   entries: {},

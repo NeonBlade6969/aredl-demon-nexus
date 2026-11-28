@@ -37,11 +37,11 @@ export const CopyIdButton: React.FC<CopyIdButtonProps> = ({
       type="button"
       onClick={handleCopy}
       title={`Copy Level ID: ${levelId}`}
-      className={`inline-flex items-center gap-1.5 rounded-lg font-mono text-xs font-medium transition-all ${
+      className={`inline-flex items-center gap-1.5 rounded-md font-mono text-xs font-medium transition ${
         copied
-          ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-          : 'bg-rose-500/10 hover:bg-rose-500/20 text-rose-200 border border-rose-500/30 hover:border-rose-400/50'
-      } ${compact ? 'px-2 py-1' : 'px-3 py-1.5'} ${className}`}
+          ? 'border border-emerald-600/50 bg-emerald-950/50 text-emerald-300'
+          : 'border border-[#38234d] bg-[#1a1026] text-zinc-200 hover:border-rose-500/60 hover:text-white'
+      } ${compact ? 'px-2 py-1' : 'px-2.5 py-1.5'} ${className}`}
     >
       {copied ? (
         <>

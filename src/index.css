@@ -4,45 +4,36 @@
 
 @layer base {
   body {
-    background-color: #09050d;
-    background-image:
-      radial-gradient(ellipse 80% 50% at 15% -10%, rgba(225, 29, 72, 0.16), transparent),
-      radial-gradient(ellipse 70% 50% at 85% 0%, rgba(147, 51, 234, 0.18), transparent),
-      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(190, 18, 60, 0.1), transparent);
-    background-attachment: fixed;
+    background-color: #0b0611;
+    color: #e4e4e7;
     min-height: 100vh;
   }
 }
 
-/* Custom dark crimson-purple scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0d0713;
+  background: #0b0611;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #9f1239, #6b21a8);
-  border-radius: 9999px;
+  background: #331d47;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #e11d48, #9333ea);
+  background: #be123c;
 }
 
-.glass-panel {
-  background: rgba(19, 10, 28, 0.78);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(244, 63, 94, 0.16);
-  box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.7);
+.panel-surface {
+  background-color: #130b1c;
+  border: 1px solid #291a38;
 }
 
-.glass-panel-purple {
-  background: rgba(20, 11, 31, 0.82);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(168, 85, 247, 0.22);
-  box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.7);
+.panel-elevated {
+  background-color: #180f24;
+  border: 1px solid #322045;
 }
